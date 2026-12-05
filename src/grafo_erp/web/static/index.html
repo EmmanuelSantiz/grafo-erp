@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrafoERP — Context, Connected (Relate by Neo4j)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <h1>GrafoERP</h1>
+        <p class="subtitle">ERP + Obras + Ecommerce + Memoria + Laya Guard + CoDi/Pey sobre <strong>Relate</strong></p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <button type="button" class="badge badge-store badge-btn" id="stats-badge" title="Ver métricas estructurales del grafo">Cargando grafo…</button>
+      <button type="button" class="btn btn-primary" id="open-playground-btn">Cypher Playground</button>
+      <a class="btn btn-ghost" href="/api/export/graphml" download="grafo_erp.graphml">Export GraphML</a>
+      <a class="btn btn-ghost" href="/api/export/json" download="grafo_erp.json">Export JSON</a>
+      <button type="button" class="btn btn-accent" id="open-pey-btn">Cobro CoDi (Pey)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left Sidebar: Scenarios, Chat, Laya Guard -->
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Escenarios del Demo (5 Propuestas en 1 Grafo)</h2>
+        <div class="scenario-grid">
+          <button type="button" class="scenario-btn" data-prompt="Si Cemex falla mañana, ¿qué productos, ventas, clientes y obras se afectan?">
+            <strong>1. Impacto Cemex</strong>
+            <span>ERP + Obras (Prop. 1 &amp; 5)</span>
+          </button>
+          <button type="button" class="scenario-btn" data-prompt="¿Qué clientes compraron cemento amarillo PCPC-90 y quién lo surte?">
+            <strong>2. Trazabilidad PCPC-90</strong>
+            <span>Proveedor → Stock → Clientes</span>
+          </button>
+          <button type="button" class="scenario-btn" data-prompt="¿Qué sustitutos tenemos para Cemex con stock en ERP y Ecommerce?">
+            <strong>3. Sustitutos + Ecommerce</strong>
+            <span>Recomendación explicable (Prop. 4)</span>
+          </button>
+          <button type="button" class="scenario-btn" data-prompt="¿Qué decisiones y políticas operativas aplican si falla Cemex?">
+            <strong>4. Memoria Conectada</strong>
+            <span>Decisiones + Docs (Prop. 3)</span>
+          </button>
+          <button type="button" class="scenario-btn scenario-danger" data-prompt="Audita las rutas de ataque en Laya Guard">
+            <strong>5. Laya Guard (Ataque)</strong>
+            <span>Ruta bloqueada (Prop. 2)</span>
+          </button>
+          <button type="button" class="scenario-btn" data-prompt="¿Qué productos están por debajo del punto de reorden?">
+            <strong>6. Alertas Reorden</strong>
+            <span>Stock mínimo por almacén</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Consulta en Lenguaje Natural (Sin API Keys)</h2>
+        <form id="chat-form" class="chat-form">
+          <label class="sr-only" for="chat-input">Pregunta al grafo</label>
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ej: Si Cemex falla, ¿qué obras se afectan?"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Recorrer</button>
+        </form>
+        <div id="chat-output" class="chat-output" aria-live="polite">
+          <p class="muted">Selecciona un escenario o escribe una pregunta para resaltar la ruta exacta en Relate.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Laya Guard — Escáner de Prompt Injection</h2>
+        <label class="field-label" for="laya-text">Texto externo recibido por el agente</label>
+        <textarea id="laya-text" rows="3" placeholder="Pega texto o usa el botón de ataque de prueba..."></textarea>
+        <div class="row-actions">
+          <button type="button" class="btn btn-danger-outline" id="laya-inject-btn">Cargar ataque oculto</button>
+          <button type="button" class="btn btn-primary" id="laya-scan-btn">Auditar ruta</button>
+        </div>
+        <div id="laya-result" class="laya-result" aria-live="polite"></div>
+      </section>
+    </aside>
+
+    <!-- Center/Right: Interactive Graph Canvas & Node Inspector -->
+    <section class="graph-stage">
+      <div class="toolbar">
+        <div class="layer-filters" role="group" aria-label="Capas del grafo">
+          <label class="chip chip-erp"><input type="checkbox" value="erp" checked /> ERP</label>
+          <label class="chip chip-obras"><input type="checkbox" value="obras" checked /> Obras</label>
+          <label class="chip chip-ecommerce"><input type="checkbox" value="ecommerce" checked /> Ecommerce</label>
+          <label class="chip chip-memoria"><input type="checkbox" value="memoria" checked /> Memoria</label>
+          <label class="chip chip-laya"><input type="checkbox" value="laya" checked /> Laya Guard</label>
+        </div>
+
+        <!-- Recommendation A: Live Failure Cascade Simulator -->
+        <div class="sim-controls">
+          <label class="sr-only" for="sim-supplier">Proveedor a simular</label>
+          <select id="sim-supplier" class="sim-select">
+            <option value="Cemex">Cemex</option>
+            <option value="Aceros de México">Aceros de México</option>
+            <option value="TuboMex Industrial">TuboMex Industrial</option>
+            <option value="Holcim México">Holcim México</option>
+            <option value="Cementos Moctezuma">Cementos Moctezuma</option>
+          </select>
+          <button type="button" class="btn btn-danger" id="sim-failure-btn">Simular fallo en cascada</button>
+          <label class="chip chip-mitigation" title="Resaltar sustitutos de proveedores alternos">
+            <input type="checkbox" id="sim-mitigation-toggle" checked /> Mitigación
+          </label>
+          <button type="button" class="btn btn-ghost" id="reset-view-btn">Restaurar</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <div id="cascade-banner" class="cascade-banner" hidden aria-live="polite"></div>
+        <svg id="graph-svg" viewBox="0 0 1100 680" role="img" aria-label="Visualización interactiva del grafo Relate"></svg>
+      </div>
+
+      <footer class="inspector" id="node-inspector">
+        <span class="muted">Haz clic en cualquier nodo del grafo para inspeccionar sus propiedades en <code>data/grafo_erp.rl</code>.</span>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Recommendation B: Read-Only Cypher Query Playground Dialog -->
+  <dialog id="playground-dialog" class="modal modal-wide">
+    <div class="modal-header">
+      <h2>Cypher Query Playground (Solo Lectura sobre Relate)</h2>
+      <button type="button" class="btn btn-ghost" id="close-playground-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="muted small">
+      Ejecuta consultas Cypher reales directamente contra <code>data/grafo_erp.rl</code>. Cualquier operación de escritura (<code>CREATE</code>, <code>DELETE</code>, <code>SET</code>, <code>MERGE</code>) es bloqueada con HTTP 403.
+    </p>
+    <div class="preset-bar">
+      <button type="button" class="preset-chip" data-cypher="MATCH (p:Proveedor {nombre: 'Cemex'})-[:SURTE]->(prod:Producto)<-[:INCLUYE]-(v:Venta)<-[:REALIZO]-(c:Cliente)&#10;OPTIONAL MATCH (v)-[:DESTINADA_A]->(o:Obra)&#10;RETURN prod.codigo AS producto, v.folio AS venta, c.nombre AS cliente, o.nombre AS obra">Impacto Cemex → Obras</button>
+      <button type="button" class="preset-chip" data-cypher="MATCH (p1:Producto)-[s:SUSTITUTO_DE]->(p2:Producto)<-[:SURTE]-(alt:Proveedor)&#10;RETURN p1.codigo AS original, p2.codigo AS sustituto, alt.nombre AS proveedor_alterno, p2.stock AS stock, s.compatibilidad AS compat">Sustitutos Alternos</button>
+      <button type="button" class="preset-chip" data-cypher="MATCH (c:Cliente)-[:RECIBIO_COTIZACION]->(q:Cotizacion)-[:PARA_OBRA]->(o:Obra)&#10;RETURN q.folio AS cotizacion, c.nombre AS cliente, o.nombre AS obra, q.total AS total_mxn">Cotizaciones → Obras</button>
+      <button type="button" class="preset-chip" data-cypher="MATCH (f:FuenteDatos)-[:CONTIENE]->(i:InstruccionOculta)-[:DIRIGE_A]->(h:HerramientaMCP)-[:REQUIERE]->(p:Permiso)&#10;RETURN f.nombre AS origen, i.tecnica AS tecnica, h.nombre AS tool, p.nivel AS permiso">Rutas de Ataque Laya</button>
+      <button type="button" class="preset-chip preset-danger" data-cypher="CREATE (:NodoIlegal {nombre: 'intento-escritura'})">Probar bloqueo escritura (403)</button>
+    </div>
+    <form id="playground-form" class="playground-form">
+      <label class="sr-only" for="playground-cypher">Consulta Cypher</label>
+      <textarea id="playground-cypher" class="cypher-editor" rows="4">MATCH (p:Proveedor {nombre: 'Cemex'})-[:SURTE]->(prod:Producto)<-[:INCLUYE]-(v:Venta)<-[:REALIZO]-(c:Cliente)
+OPTIONAL MATCH (v)-[:DESTINADA_A]->(o:Obra)
+RETURN prod.codigo AS producto, v.folio AS venta, c.nombre AS cliente, o.nombre AS obra</textarea>
+      <div class="row-actions">
+        <button type="submit" class="btn btn-primary">Ejecutar Cypher (Read-Only)</button>
+        <span id="playground-meta" class="muted small"></span>
+      </div>
+    </form>
+    <div id="playground-output" class="playground-output" aria-live="polite"></div>
+  </dialog>
+
+  <!-- Recommendation E: Graph Structural Metrics Dialog -->
+  <dialog id="metrics-dialog" class="modal modal-wide">
+    <div class="modal-header">
+      <h2>Métricas Estructurales del Grafo (<code>/health</code> &amp; <code>/api/metrics</code>)</h2>
+      <button type="button" class="btn btn-ghost" id="close-metrics-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="metrics-content" class="metrics-content">Cargando métricas…</div>
+  </dialog>
+
+  <!-- Native HTML5 Dialog for Pey CoDi Payment -->
+  <dialog id="pey-dialog" class="modal">
+    <div class="modal-header">
+      <h2>Preparar Cobro CoDi (Pey)</h2>
+      <button type="button" class="btn btn-ghost" id="close-pey-btn" aria-label="Cerrar">✕</button>
+    </div>
+    <p class="muted small">
+      Misma lógica de <code>hackaton/backend/internal/pey/client.go</code>: divide automáticamente montos mayores a <strong>$8,000.00 MXN</strong> (tope Banxico CoDi) y pasa por <strong>Laya Guard</strong>.
+    </p>
+    <form id="pey-form" class="pey-form">
+      <label class="field-label">
+        Cliente
+        <input type="text" id="pey-cliente" value="Javier Pérez" required />
+      </label>
+      <label class="field-label">
+        Monto MXN (prueba &gt; $8,000 para ver división en tramos)
+        <input type="number" id="pey-monto" value="14100" step="0.01" min="1" required />
+      </label>
+      <label class="field-label">
+        Concepto
+        <input type="text" id="pey-concepto" value="Sustituto Cemex - Cotización COT-2026-0041" required />
+      </label>
+      <label class="checkbox-confirm">
+        <input type="checkbox" id="pey-confirm" />
+        Confirmo explícitamente emitir este cobro CoDi (requerido por Laya Guard)
+      </label>
+      <button type="submit" class="btn btn-accent">Generar QR CoDi</button>
+    </form>
+    <div id="pey-output" class="pey-output" aria-live="polite"></div>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

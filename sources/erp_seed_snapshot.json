@@ -1,0 +1,178 @@
+{
+  "metadata": {
+    "source": "ERP El Constructor (sanitized test dataset based on constructora/database/init.sql)",
+    "note": "All customer, sales, and invoice records are test data for hackathon demonstration."
+  },
+  "warehouses": [
+    {"code": "SUC-01", "name": "Matriz Mostrador", "type": "mostrador", "location": "San Cristóbal Centro"},
+    {"code": "BOD-01", "name": "Bodega Norte", "type": "bodega", "location": "Zona Industrial Norte"},
+    {"code": "BOD-02", "name": "Patio Obra Negra", "type": "patio", "location": "Periférico Sur"}
+  ],
+  "categories": [
+    {"id": "CAT-CEM", "name": "Cementos y Adhesivos", "description": "Cementos estructurales, CPVC y morteros"},
+    {"id": "CAT-ACE", "name": "Aceros y Varilla", "description": "Varilla corrugada, alambrón y malla"},
+    {"id": "CAT-BLO", "name": "Blocks y Prefabricados", "description": "Block hueco, macizo y tabicón"},
+    {"id": "CAT-PLOM", "name": "Plomería y Tubería CPVC", "description": "Tubería hidráulica, conexiones y pegamentos"}
+  ],
+  "suppliers": [
+    {"id": "SUP-CEMEX", "name": "Cemex", "legal_name": "Cemex S.A.B. de C.V.", "credit_days": 30, "lead_time_days": 2, "tier": "primario"},
+    {"id": "SUP-HOLCIM", "name": "Holcim México", "legal_name": "Holcim México S.A. de C.V.", "credit_days": 30, "lead_time_days": 3, "tier": "alterno"},
+    {"id": "SUP-MOCTEZUMA", "name": "Cementos Moctezuma", "legal_name": "Corporación Moctezuma S.A.B.", "credit_days": 21, "lead_time_days": 2, "tier": "alterno"},
+    {"id": "SUP-ACEROS", "name": "Aceros de México", "legal_name": "Aceros de México S.A.", "credit_days": 30, "lead_time_days": 4, "tier": "primario"},
+    {"id": "SUP-TUBOMEX", "name": "TuboMex Industrial", "legal_name": "TuboMex Industrial S.A.", "credit_days": 15, "lead_time_days": 2, "tier": "primario"}
+  ],
+  "products": [
+    {"codigo": "PCPC-90", "name": "Cemento Amarillo CPVC Alta Presión 946ml", "category_id": "CAT-CEM", "supplier_id": "SUP-CEMEX", "unit_price": 245.0, "cost": 182.0, "stock": 6, "min_stock": 10, "reorder_point": 12, "warehouse_code": "SUC-01"},
+    {"codigo": "CEM-GRIS-50", "name": "Cemento Gris Portland 50kg Cemex", "category_id": "CAT-CEM", "supplier_id": "SUP-CEMEX", "unit_price": 235.0, "cost": 190.0, "stock": 18, "min_stock": 30, "reorder_point": 40, "warehouse_code": "BOD-01"},
+    {"codigo": "MOR-25", "name": "Mortero Albañilería 50kg Cemex", "category_id": "CAT-CEM", "supplier_id": "SUP-CEMEX", "unit_price": 178.0, "cost": 140.0, "stock": 14, "min_stock": 20, "reorder_point": 25, "warehouse_code": "BOD-01"},
+    {"codigo": "PCPC-90-ALT", "name": "Cemento Amarillo CPVC Pro 946ml Moctezuma", "category_id": "CAT-CEM", "supplier_id": "SUP-MOCTEZUMA", "unit_price": 238.0, "cost": 175.0, "stock": 42, "min_stock": 10, "reorder_point": 15, "warehouse_code": "SUC-01"},
+    {"codigo": "CEM-HOL-50", "name": "Cemento Fuerte 50kg Holcim", "category_id": "CAT-CEM", "supplier_id": "SUP-HOLCIM", "unit_price": 232.0, "cost": 186.0, "stock": 140, "min_stock": 30, "reorder_point": 40, "warehouse_code": "BOD-01"},
+    {"codigo": "MOR-HOL-50", "name": "Mortero Maestro 50kg Holcim", "category_id": "CAT-CEM", "supplier_id": "SUP-HOLCIM", "unit_price": 174.0, "cost": 136.0, "stock": 95, "min_stock": 20, "reorder_point": 25, "warehouse_code": "BOD-01"},
+    {"codigo": "VAR-38", "name": "Varilla Corrugada 3/8 pulg x 12m", "category_id": "CAT-ACE", "supplier_id": "SUP-ACEROS", "unit_price": 165.0, "cost": 132.0, "stock": 210, "min_stock": 50, "reorder_point": 80, "warehouse_code": "BOD-02"},
+    {"codigo": "VAR-38-ALT", "name": "Varilla Corrugada 3/8 Grado 42 Alterna", "category_id": "CAT-ACE", "supplier_id": "SUP-MOCTEZUMA", "unit_price": 162.0, "cost": 129.0, "stock": 180, "min_stock": 50, "reorder_point": 80, "warehouse_code": "BOD-02"},
+    {"codigo": "ALA-14", "name": "Alambrón 1/4 pulg Rollo 50kg", "category_id": "CAT-ACE", "supplier_id": "SUP-ACEROS", "unit_price": 1280.0, "cost": 1040.0, "stock": 9, "min_stock": 12, "reorder_point": 15, "warehouse_code": "BOD-02"},
+    {"codigo": "BLK-15", "name": "Block Hueco Estructural 15x20x40", "category_id": "CAT-BLO", "supplier_id": "SUP-MOCTEZUMA", "unit_price": 14.5, "cost": 10.2, "stock": 3200, "min_stock": 500, "reorder_point": 800, "warehouse_code": "BOD-02"},
+    {"codigo": "TUB-CPVC-12", "name": "Tubo CPVC 1/2 pulg Tramo 3m", "category_id": "CAT-PLOM", "supplier_id": "SUP-TUBOMEX", "unit_price": 89.0, "cost": 62.0, "stock": 120, "min_stock": 30, "reorder_point": 45, "warehouse_code": "SUC-01"},
+    {"codigo": "CODO-CPVC-12", "name": "Codo CPVC 90 Grados 1/2 pulg (Paq 10)", "category_id": "CAT-PLOM", "supplier_id": "SUP-TUBOMEX", "unit_price": 68.0, "cost": 44.0, "stock": 85, "min_stock": 20, "reorder_point": 30, "warehouse_code": "SUC-01"}
+  ],
+  "customers": [
+    {"id": "CLI-01", "name": "Javier Pérez", "segment": "Contratista", "credit_limit": 50000.0, "phone_masked": "967-XXX-1001"},
+    {"id": "CLI-02", "name": "Saúl López", "segment": "Constructor Residencial", "credit_limit": 80000.0, "phone_masked": "967-XXX-1002"},
+    {"id": "CLI-03", "name": "Constructora Altos del Sur (Test)", "segment": "Obra Pública / Privada", "credit_limit": 150000.0, "phone_masked": "967-XXX-1003"},
+    {"id": "CLI-04", "name": "Ing. Laura Méndez (Test)", "segment": "Remodelación", "credit_limit": 40000.0, "phone_masked": "967-XXX-1004"}
+  ],
+  "worksites": [
+    {"id": "OBRA-01", "name": "Residencial Los Pinos Fase 2", "customer_id": "CLI-01", "location": "San Cristóbal Norte", "status": "EN_EJECUCION", "priority": "ALTA"},
+    {"id": "OBRA-02", "name": "Plaza Comercial La Merced", "customer_id": "CLI-02", "location": "Zona Centro", "status": "EN_EJECUCION", "priority": "CRITICA"},
+    {"id": "OBRA-03", "name": "Edificio Corporativo Altos", "customer_id": "CLI-03", "location": "Periférico Poniente", "status": "EN_EJECUCION", "priority": "CRITICA"},
+    {"id": "OBRA-04", "name": "Clínica Dental San Diego", "customer_id": "CLI-04", "location": "Barrio San Diego", "status": "EN_EJECUCION", "priority": "MEDIA"}
+  ],
+  "sales": [
+    {
+      "folio": "S01-20261125-000001",
+      "customer_id": "CLI-01",
+      "worksite_id": "OBRA-01",
+      "date": "2026-11-25",
+      "status": "COMPLETADA",
+      "payment_method": "CREDITO",
+      "total": 12450.0,
+      "items": [
+        {"codigo": "PCPC-90", "quantity": 10, "total": 2450.0},
+        {"codigo": "CEM-GRIS-50", "quantity": 40, "total": 9400.0},
+        {"codigo": "TUB-CPVC-12", "quantity": 6, "total": 600.0}
+      ],
+      "invoice": {"folio": "FAC-2026-0101", "status": "PENDIENTE", "balance": 12450.0, "due_date": "2026-12-25"},
+      "delivery": {"id": "ENT-001", "status": "EN_RUTA", "address": "Residencial Los Pinos Lote 14"}
+    },
+    {
+      "folio": "S01-20261128-000002",
+      "customer_id": "CLI-02",
+      "worksite_id": "OBRA-02",
+      "date": "2026-11-28",
+      "status": "COMPLETADA",
+      "payment_method": "TRANSFERENCIA",
+      "total": 21160.0,
+      "items": [
+        {"codigo": "CEM-GRIS-50", "quantity": 60, "total": 14100.0},
+        {"codigo": "MOR-25", "quantity": 20, "total": 3560.0},
+        {"codigo": "VAR-38", "quantity": 20, "total": 3500.0}
+      ],
+      "invoice": {"folio": "FAC-2026-0102", "status": "PAGADA", "balance": 0.0, "due_date": "2026-12-10"},
+      "delivery": {"id": "ENT-002", "status": "PROGRAMADA", "address": "Av. Insurgentes 210, Plaza La Merced"}
+    },
+    {
+      "folio": "S01-20261201-000003",
+      "customer_id": "CLI-03",
+      "worksite_id": "OBRA-03",
+      "date": "2026-12-01",
+      "status": "COMPLETADA",
+      "payment_method": "CREDITO",
+      "total": 34820.0,
+      "items": [
+        {"codigo": "PCPC-90", "quantity": 12, "total": 2940.0},
+        {"codigo": "CEM-GRIS-50", "quantity": 80, "total": 18800.0},
+        {"codigo": "BLK-15", "quantity": 800, "total": 11600.0},
+        {"codigo": "CODO-CPVC-12", "quantity": 20, "total": 1480.0}
+      ],
+      "invoice": {"folio": "FAC-2026-0103", "status": "VENCIDA", "balance": 19820.0, "due_date": "2026-11-30"},
+      "delivery": {"id": "ENT-003", "status": "PENDIENTE", "address": "Periférico Poniente Km 4"}
+    },
+    {
+      "folio": "S01-20261202-000004",
+      "customer_id": "CLI-04",
+      "worksite_id": "OBRA-04",
+      "date": "2026-12-02",
+      "status": "COMPLETADA",
+      "payment_method": "CODI_PEY",
+      "total": 4890.0,
+      "items": [
+        {"codigo": "PCPC-90", "quantity": 6, "total": 1470.0},
+        {"codigo": "TUB-CPVC-12", "quantity": 30, "total": 2670.0},
+        {"codigo": "CODO-CPVC-12", "quantity": 11, "total": 750.0}
+      ],
+      "invoice": {"folio": "FAC-2026-0104", "status": "PAGADA", "balance": 0.0, "due_date": "2026-12-02"},
+      "delivery": {"id": "ENT-004", "status": "ENTREGADA", "address": "Calle Real de Guadalupe 88"}
+    }
+  ],
+  "quotes": [
+    {
+      "folio": "COT-2026-0041",
+      "customer_id": "CLI-01",
+      "worksite_id": "OBRA-01",
+      "status": "VIGENTE",
+      "valid_until": "2026-12-15",
+      "total": 14100.0,
+      "items": [
+        {"codigo": "CEM-GRIS-50", "quantity": 50, "total": 11750.0},
+        {"codigo": "PCPC-90", "quantity": 10, "total": 2350.0}
+      ]
+    },
+    {
+      "folio": "COT-2026-0042",
+      "customer_id": "CLI-02",
+      "worksite_id": "OBRA-02",
+      "status": "VIGENTE",
+      "valid_until": "2026-12-18",
+      "total": 9650.0,
+      "items": [
+        {"codigo": "MOR-25", "quantity": 35, "total": 6230.0},
+        {"codigo": "VAR-38", "quantity": 20, "total": 3420.0}
+      ]
+    },
+    {
+      "folio": "COT-2026-0043",
+      "customer_id": "CLI-03",
+      "worksite_id": "OBRA-03",
+      "status": "VIGENTE",
+      "valid_until": "2026-12-20",
+      "total": 25800.0,
+      "items": [
+        {"codigo": "CEM-GRIS-50", "quantity": 80, "total": 18800.0},
+        {"codigo": "VAR-38", "quantity": 40, "total": 7000.0}
+      ]
+    }
+  ],
+  "purchase_orders": [
+    {
+      "folio": "OC-000001",
+      "supplier_id": "SUP-CEMEX",
+      "warehouse_code": "BOD-01",
+      "status": "PENDIENTE",
+      "total": 22640.0,
+      "items": [
+        {"codigo": "CEM-GRIS-50", "quantity": 100, "cost": 19000.0},
+        {"codigo": "PCPC-90", "quantity": 20, "cost": 3640.0}
+      ]
+    },
+    {
+      "folio": "OC-000002",
+      "supplier_id": "SUP-ACEROS",
+      "warehouse_code": "BOD-02",
+      "status": "EN_TRANSITO",
+      "total": 15600.0,
+      "items": [
+        {"codigo": "ALA-14", "quantity": 15, "cost": 15600.0}
+      ]
+    }
+  ]
+}

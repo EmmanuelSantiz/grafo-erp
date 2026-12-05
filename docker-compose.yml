@@ -1,0 +1,59 @@
+services:
+  grafo-erp-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: grafo-erp-web
+    command: ["grafo-erp-web"]
+    environment:
+      GRAFO_ERP_DB_PATH: /app/data/grafo_erp.rl
+      WEB_HOST: 0.0.0.0
+      WEB_PORT: "8000"
+      PEY_MODE: ${PEY_MODE:-demo}
+      PEY_BASE_URL: ${PEY_BASE_URL:-https://api.pey.build/v1}
+      PEY_API_KEY: ${PEY_API_KEY:-}
+      ERP_MYSQL_HOST: ${ERP_MYSQL_HOST:-host.docker.internal}
+      ERP_MYSQL_PORT: ${ERP_MYSQL_PORT:-3306}
+      ERP_MYSQL_USER: ${ERP_MYSQL_USER:-erp_mcp_readonly}
+      ERP_MYSQL_PASSWORD: ${ERP_MYSQL_PASSWORD:-}
+      ERP_MYSQL_DATABASE: ${ERP_MYSQL_DATABASE:-constructora}
+      ECOM_MYSQL_HOST: ${ECOM_MYSQL_HOST:-host.docker.internal}
+      ECOM_MYSQL_PORT: ${ECOM_MYSQL_PORT:-3306}
+      ECOM_MYSQL_USER: ${ECOM_MYSQL_USER:-ecom_readonly}
+      ECOM_MYSQL_PASSWORD: ${ECOM_MYSQL_PASSWORD:-}
+      ECOM_MYSQL_DATABASE: ${ECOM_MYSQL_DATABASE:-multitienda}
+    ports:
+      - "${WEB_PORT:-8000}:8000"
+    volumes:
+      - ./data:/app/data
+      - ./sources:/app/sources:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  grafo-erp-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: grafo-erp-mcp
+    command: ["grafo-erp-mcp"]
+    environment:
+      GRAFO_ERP_DB_PATH: /app/data/grafo_erp.rl
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8091"
+      PEY_MODE: ${PEY_MODE:-demo}
+      PEY_BASE_URL: ${PEY_BASE_URL:-https://api.pey.build/v1}
+      PEY_API_KEY: ${PEY_API_KEY:-}
+    ports:
+      - "${MCP_PORT:-8091}:8091"
+    volumes:
+      - ./data:/app/data
+      - ./sources:/app/sources:ro
+    restart: unless-stopped
+    depends_on:
+      grafo-erp-web:
+        condition: service_healthy
