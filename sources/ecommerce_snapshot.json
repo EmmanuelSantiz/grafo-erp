@@ -1,0 +1,98 @@
+{
+  "metadata": {
+    "source": "Ecommerce Multitienda (sanitized snapshot adapted from multitienda/database/schema.sql)"
+  },
+  "store": {
+    "id": "STORE-CONSTRUCTOR",
+    "name": "El Constructor Online",
+    "slug": "el-constructor",
+    "currency": "MXN"
+  },
+  "online_listings": [
+    {"codigo": "PCPC-90", "price_online": 249.0, "stock_online": 6},
+    {"codigo": "PCPC-90-ALT", "price_online": 238.0, "stock_online": 42},
+    {"codigo": "CEM-GRIS-50", "price_online": 239.0, "stock_online": 18},
+    {"codigo": "CEM-HOL-50", "price_online": 232.0, "stock_online": 140},
+    {"codigo": "MOR-HOL-50", "price_online": 174.0, "stock_online": 95},
+    {"codigo": "TUB-CPVC-12", "price_online": 89.0, "stock_online": 120},
+    {"codigo": "CODO-CPVC-12", "price_online": 68.0, "stock_online": 85},
+    {"codigo": "VAR-38", "price_online": 165.0, "stock_online": 210},
+    {"codigo": "VAR-38-ALT", "price_online": 162.0, "stock_online": 180},
+    {"codigo": "BLK-15", "price_online": 14.5, "stock_online": 3200}
+  ],
+  "online_orders": [
+    {
+      "order_number": "WEB-2026-8801",
+      "customer_id": "CLI-01",
+      "status": "pagado",
+      "payment_provider": "codi_pey",
+      "total": 1236.0,
+      "items": [
+        {"codigo": "TUB-CPVC-12", "qty": 10},
+        {"codigo": "CODO-CPVC-12", "qty": 5}
+      ]
+    },
+    {
+      "order_number": "WEB-2026-8802",
+      "customer_id": "CLI-04",
+      "status": "pagado",
+      "payment_provider": "codi_pey",
+      "total": 1428.0,
+      "items": [
+        {"codigo": "PCPC-90-ALT", "qty": 6}
+      ]
+    }
+  ],
+  "substitutes": [
+    {
+      "from_codigo": "PCPC-90",
+      "to_codigo": "PCPC-90-ALT",
+      "compatibility": 0.96,
+      "motivo": "Misma especificación CPVC alta presión 946ml; proveedor alterno Cementos Moctezuma con entrega en 2 días"
+    },
+    {
+      "from_codigo": "CEM-GRIS-50",
+      "to_codigo": "CEM-HOL-50",
+      "compatibility": 0.98,
+      "motivo": "Cemento estructural 50kg equivalente; stock inmediato en Bodega Norte (Holcim México)"
+    },
+    {
+      "from_codigo": "MOR-25",
+      "to_codigo": "MOR-HOL-50",
+      "compatibility": 0.95,
+      "motivo": "Mortero de albañilería 50kg equivalente; precio $4 menor por bulto"
+    },
+    {
+      "from_codigo": "VAR-38",
+      "to_codigo": "VAR-38-ALT",
+      "compatibility": 0.97,
+      "motivo": "Varilla Grado 42 certificada con disponibilidad inmediata en Patio Obra Negra"
+    }
+  ],
+  "co_purchases": [
+    {
+      "from_codigo": "PCPC-90",
+      "to_codigo": "TUB-CPVC-12",
+      "affinity": 0.91,
+      "motivo": "Comprado junto en 85% de instalaciones hidráulicas CPVC"
+    },
+    {
+      "from_codigo": "TUB-CPVC-12",
+      "to_codigo": "CODO-CPVC-12",
+      "affinity": 0.89,
+      "motivo": "Accesorio indispensable para tendido de tubería CPVC 1/2 pulg"
+    },
+    {
+      "from_codigo": "CEM-GRIS-50",
+      "to_codigo": "VAR-38",
+      "affinity": 0.84,
+      "motivo": "Combo estándar de obra negra (cimentación y castillos)"
+    },
+    {
+      "from_codigo": "CEM-GRIS-50",
+      "to_codigo": "BLK-15",
+      "affinity": 0.80,
+      "motivo": "Solicitado junto para levantamiento de muros"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "source": "Operational Memory & Policies (adapted from Proposal 03 & 05)"
+  },
+  "people": [
+    {"id": "PER-01", "name": "Emmanuel Santiz", "role": "Arquitecto ERP / Dirección"},
+    {"id": "PER-02", "name": "Gerencia de Compras (Test)", "role": "Compras e Inventario"},
+    {"id": "PER-03", "name": "Tesorería y Crédito (Test)", "role": "Finanzas y CxC"}
+  ],
+  "documents": [
+    {"id": "DOC-01", "title": "Política de Continuidad ante Fallas de Proveedor Primario", "path": "docs/politicas/continuidad-proveedores.md", "doc_type": "politica"},
+    {"id": "DOC-02", "title": "Regla de Bloqueo de Crédito y Cartera Vencida", "path": "docs/politicas/credito-cxc.md", "doc_type": "politica"},
+    {"id": "DOC-03", "title": "Guía de Cobro CoDi con Pey y División > $8,000 MXN", "path": "docs/politicas/pagos-codi-pey.md", "doc_type": "guia"},
+    {"id": "DOC-04", "title": "Regla Read-First y Allowlist Cypher para Agentes MCP", "path": "docs/01-erp-en-grafo.md", "doc_type": "arquitectura"}
+  ],
+  "decisions": [
+    {
+      "id": "DEC-001",
+      "date": "2026-11-15",
+      "summary": "Si Cemex presenta desabasto o retraso > 24h, migrar automáticamente cotizaciones urgentes de CEM-GRIS-50 a Holcim México (CEM-HOL-50) y PCPC-90 a Cementos Moctezuma (PCPC-90-ALT) respetando precio pactado.",
+      "person_id": "PER-02",
+      "document_id": "DOC-01",
+      "affects_supplier": "SUP-CEMEX",
+      "affects_product": "PCPC-90",
+      "affects_worksite": "OBRA-02"
+    },
+    {
+      "id": "DEC-002",
+      "date": "2026-11-20",
+      "summary": "Ninguna venta nueva a crédito se autoriza si el cliente tiene factura VENCIDA en CxC; ofrecer pago inmediato vía QR CoDi (Pey) para liberar entrega en obra.",
+      "person_id": "PER-03",
+      "document_id": "DOC-02",
+      "affects_supplier": null,
+      "affects_product": "CEM-GRIS-50",
+      "affects_worksite": "OBRA-03"
+    },
+    {
+      "id": "DEC-003",
+      "date": "2026-11-29",
+      "summary": "Los cobros CoDi superiores al tope Banxico de $8,000.00 MXN se fraccionan en tramos balanceados <= $8,000 MXN mediante Pey y requieren confirmación explícita del usuario antes de emitirse.",
+      "person_id": "PER-01",
+      "document_id": "DOC-03",
+      "affects_supplier": null,
+      "affects_product": null,
+      "affects_worksite": "OBRA-01"
+    },
+    {
+      "id": "DEC-004",
+      "date": "2026-12-03",
+      "summary": "El agente MCP nunca escribe directo en MySQL del ERP ni ejecuta Cypher libre; toda consulta usa la allowlist sobre Relate y toda acción de cobro pasa por Laya Guard.",
+      "person_id": "PER-01",
+      "document_id": "DOC-04",
+      "affects_supplier": "SUP-CEMEX",
+      "affects_product": null,
+      "affects_worksite": null
+    }
+  ]
+}
